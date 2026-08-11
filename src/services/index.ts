@@ -25,3 +25,16 @@ export {
 export type { ExportPageMode, ExportImageOptions, ExportImageResult } from './imageExportService'
 export { EXPORT_PATH, parseExportUrl, buildExportUrl } from './exportUrlService'
 export type { ExportUrlParams } from './exportUrlService'
+export {
+  MD_EXTENSIONS,
+  MAX_MD_FILE_SIZE,
+  MAX_MD_FILE_COUNT,
+  STORAGE_LIMIT_BYTES,
+  isMarkdownFile,
+  resumeNameFromFileName,
+  dedupeResumeNames,
+  readMarkdownFiles,
+  getStorageRoom,
+  estimateImportBytes,
+} from './mdImportService'
+export type { ImportedMarkdown, SkippedFile, ReadMarkdownResult } from './mdImportService'
