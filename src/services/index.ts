@@ -38,3 +38,5 @@ export {
   estimateImportBytes,
 } from './mdImportService'
 export type { ImportedMarkdown, SkippedFile, ReadMarkdownResult } from './mdImportService'
+export { DELETE_PATH, parseDeleteUrl, buildDeleteUrl } from './deleteUrlService'
+export type { DeleteUrlParams } from './deleteUrlService'

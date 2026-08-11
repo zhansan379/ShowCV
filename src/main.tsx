@@ -4,6 +4,8 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { Toaster } from '@/components/ui/sonner'
 import { ExportUrlPage } from '@/components/export'
 import { parseExportUrl } from '@/services/exportUrlService'
+import { DeleteUrlPage } from '@/components/delete'
+import { parseDeleteUrl } from '@/services/deleteUrlService'
 import './index.css'
 import App from './App.tsx'
 
@@ -18,13 +20,20 @@ if (import.meta.env.DEV) {
   })
 }
 
-// /export?... 为图片下载直链，直接进入导出页而不加载编辑器
+// /export?... 为图片下载直链，/delete?... 为批量删除直链，命中则直接进入对应页面而不加载编辑器
 const exportParams = parseExportUrl(window.location.href)
+const deleteParams = parseDeleteUrl(window.location.href)
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <TooltipProvider>
-      {exportParams ? <ExportUrlPage params={exportParams} /> : <App />}
+      {exportParams ? (
+        <ExportUrlPage params={exportParams} />
+      ) : deleteParams ? (
+        <DeleteUrlPage params={deleteParams} />
+      ) : (
+        <App />
+      )}
       <Toaster position="top-center" duration={2000} />
     </TooltipProvider>
   </StrictMode>
