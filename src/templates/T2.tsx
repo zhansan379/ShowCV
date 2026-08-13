@@ -14,7 +14,7 @@ export const T2_DEFAULT_SETTINGS: ResumeSettings = {
     h3TitleSize: 12,
     bodySize: 12,
     smallSize: 12,
-    lineHeight: 15,
+    lineHeight: 14,
     fontFamily: FONT_PRESETS.find(p => p.id === 'default')!.value,
   },
   color: {
@@ -23,7 +23,7 @@ export const T2_DEFAULT_SETTINGS: ResumeSettings = {
   spacing: {
     padding: 40,
     h2TitleTopGap: 12,
-    h2TitleBottomGap: 12,
+    h2TitleBottomGap: 3,
     h3TitleTopGap: 2,
     h3TitleBottomGap: 2,
   },
@@ -164,12 +164,8 @@ function buildMarkdownComponents(settings: ResumeSettings): Components {
         <PipeSplit>{children}</PipeSplit>
       </p>
     ),
-    ul: ({ children }) => (
-      <ul className="resume-list list-inside list-disc space-y-1">{children}</ul>
-    ),
-    ol: ({ children }) => (
-      <ol className="resume-list ml-2 list-inside list-decimal space-y-1">{children}</ol>
-    ),
+    ul: ({ children }) => <ul className="resume-list list-inside list-disc">{children}</ul>,
+    ol: ({ children }) => <ol className="resume-list ml-2 list-inside list-decimal">{children}</ol>,
     li: ({ children }) => <li className="resume-list-item">{children}</li>,
     em: ({ children }) => (
       <em className="text-sm" style={{ color: 'var(--muted-color)' }}>

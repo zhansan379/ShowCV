@@ -73,6 +73,8 @@
 .resume-template .resume-list {
   break-inside: avoid;
   page-break-inside: avoid;
+  /* 抹掉浏览器默认的 1em 上下外边距，列表间距统一由 --line-height / section 间距控制 */
+  margin-block: 0;
 }
 
 .resume-template li,
@@ -145,10 +147,6 @@
 .resume-template .subsection-title {
   font-size: var(--h3-title-size, 14px);
   font-weight: 600;
-}
-
-.resume-template .resume-list {
-  margin: 5px 0;
 }
 
 /* 现代模板 */
